@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="zh-CN" class="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, viewport-fit=cover"
+    />
+    <meta name="theme-color" content="#0b0f19" />
+    <meta name="color-scheme" content="dark" />
+    <meta name="referrer" content="no-referrer" />
+    <meta
+      name="description"
+      content="把 GitHub 公开仓库里的视频源配置变成可搜索、可筛选、可在线播放的视频列表。纯前端、无后端、不提供下载。"
+    />
+    <!--GVH-CSP-->
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <!-- PWA：Web App Manifest（可安装到桌面 / 安卓主屏） -->
+    <link rel="manifest" href="/manifest.json" />
+    <!-- iOS Safari 主屏图标与独立窗口 -->
+    <link rel="apple-touch-icon" href="/icons/icon-192.png" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="Video Hub" />
+    <link rel="preconnect" href="https://raw.githubusercontent.com" crossorigin />
+    <link rel="dns-prefetch" href="https://api.github.com" />
+    <title>GitHub Video Hub</title>
+    <style>
+      /* 内联最小骨架背景，避免白屏闪烁（架构 §9.1） */
+      html,
+      body {
+        margin: 0;
+        padding: 0;
+        background-color: #0b0f19;
+        color: #f1f5f9;
+      }
+      #root {
+        min-height: 100dvh;
+      }
+      #gvh-boot {
+        display: grid;
+        place-items: center;
+        min-height: 100dvh;
+        font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans SC', sans-serif;
+        font-size: 14px;
+        color: #7d8ba1;
+      }
+    </style>
+  </head>
+  <body>
+    <div id="root"><div id="gvh-boot">正在加载 GitHub Video Hub…</div></div>
+    <noscript>本应用需要启用 JavaScript 才能运行。</noscript>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

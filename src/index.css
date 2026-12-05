@@ -1,0 +1,305 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ════════════════════════════════════════════════════════════════
+   设计令牌（docs/04-ui-design.md §2）
+   ════════════════════════════════════════════════════════════════ */
+
+:root {
+  /* ── 安全区（架构 §5.6） ── */
+  --safe-top: env(safe-area-inset-top, 0px);
+  --safe-right: env(safe-area-inset-right, 0px);
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
+  --safe-left: env(safe-area-inset-left, 0px);
+  /* 软键盘高度，由 AppShell 动态写入 */
+  --kb-inset: 0px;
+  --gvh-kb-inset: var(--kb-inset);
+
+  /* ── 2.1.1 背景与表面 ── */
+  --gvh-bg: #0b0f19;
+  --gvh-surface: #111827;
+  --gvh-surface-2: #1a2233;
+  --gvh-surface-3: #232d42;
+  --gvh-scrim: rgba(0, 0, 0, 0.6);
+  --gvh-scrim-strong: rgba(0, 0, 0, 0.8);
+  --gvh-thumb-placeholder-from: #1a2233;
+  --gvh-thumb-placeholder-to: #232d42;
+
+  /* ── 2.1.2 边框 ── */
+  --gvh-border: #232d42;
+  --gvh-border-control: #5a6b87;
+  --gvh-border-strong: #334155;
+
+  /* ── 2.1.3 文本 ── */
+  --gvh-text: #f1f5f9;
+  --gvh-text-secondary: #a3b1c6;
+  /*
+   * muted 由 #7d8ba1 上调至 #94a3b8（E2E-A-01 axe color-contrast，WCAG AA 正文 4.5:1）。
+   * 实测对比度：bg 7.47 / surface 6.92 / surface-2 6.20 / surface-3 5.37 —— 四种背景全部达标。
+   * 原值 #7d8ba1 在 surface-2 上 4.60（勉强达标）、在 surface-3 上仅 3.99（不达标），
+   * 而 sidebar 选中行等处确实落在 surface-3 上，故必须上调。
+   * 层级仍然成立：text(#f1f5f9) > secondary(#a3b1c6) > muted(#94a3b8)。
+   * 只提高亮度 → 所有复用处对比度单调改善，不存在新的对比度回归。
+   */
+  --gvh-text-muted: #94a3b8;
+  --gvh-text-on-brand: #ffffff;
+  --gvh-text-inverse: #0b0f19;
+
+  /* ── 2.1.4 品牌色 ── */
+  --gvh-brand: #5b9dff;
+  --gvh-brand-strong: #2563eb;
+  --gvh-brand-hover: #3b7bf0;
+  --gvh-brand-pressed: #1d4fc4;
+  --gvh-brand-soft: rgba(91, 157, 255, 0.16);
+
+  /* ── 2.1.5 语义色 ── */
+  --gvh-success: #34d399;
+  --gvh-success-soft: rgba(52, 211, 153, 0.16);
+  --gvh-warning: #fbbf24;
+  --gvh-warning-soft: rgba(251, 191, 36, 0.16);
+  --gvh-danger: #f87171;
+  --gvh-danger-soft: rgba(248, 113, 113, 0.16);
+  --gvh-danger-strong: #dc2626;
+  --gvh-info: #60a5fa;
+  --gvh-info-soft: rgba(96, 165, 250, 0.16);
+  --gvh-neutral-soft: rgba(148, 163, 184, 0.16);
+
+  /* ── 2.1.6 焦点环 ── */
+  --gvh-focus-ring: 0 0 0 2px #0b0f19, 0 0 0 4px #5b9dff;
+  --gvh-focus-ring-inset: inset 0 0 0 2px #5b9dff;
+
+  /* ── 2.2 字号阶梯 ── */
+  --gvh-fs-2xs: 11px;
+  --gvh-fs-xs: 12px;
+  --gvh-fs-sm: 14px;
+  --gvh-fs-base: 16px;
+  --gvh-fs-lg: 18px;
+  --gvh-fs-xl: 20px;
+  --gvh-fs-2xl: 24px;
+  --gvh-fs-3xl: 30px;
+
+  /* ── 2.3 间距 ── */
+  --gvh-space-1: 4px;
+  --gvh-space-2: 8px;
+  --gvh-space-3: 12px;
+  --gvh-space-4: 16px;
+  --gvh-space-5: 20px;
+  --gvh-space-6: 24px;
+  --gvh-space-8: 32px;
+  --gvh-space-10: 40px;
+  --gvh-space-12: 48px;
+  --gvh-touch: 44px;
+  --gvh-nav-h: 56px;
+  --gvh-topbar-h: 56px;
+
+  /* ── 2.4 圆角 ── */
+  --gvh-radius-xs: 4px;
+  --gvh-radius-sm: 6px;
+  --gvh-radius-md: 8px;
+  --gvh-radius-lg: 12px;
+  --gvh-radius-xl: 16px;
+  --gvh-radius-full: 9999px;
+
+  /* ── 2.5 阴影 ── */
+  --gvh-shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.4);
+  --gvh-shadow-md: 0 4px 12px rgba(0, 0, 0, 0.45);
+  --gvh-shadow-lg: 0 12px 32px rgba(0, 0, 0, 0.55);
+  --gvh-shadow-player: 0 8px 24px rgba(0, 0, 0, 0.6);
+
+  /* ── 2.6 动效 ── */
+  --gvh-dur-instant: 0ms;
+  --gvh-dur-fast: 120ms;
+  --gvh-dur-base: 200ms;
+  --gvh-dur-slow: 320ms;
+  --gvh-ease-standard: cubic-bezier(0.2, 0, 0, 1);
+  --gvh-ease-decelerate: cubic-bezier(0, 0, 0.2, 1);
+  --gvh-ease-accelerate: cubic-bezier(0.4, 0, 1, 1);
+  --gvh-ease-linear: linear;
+
+  /* ── 2.7 层级 ── */
+  --gvh-z-base: 0;
+  --gvh-z-sticky: 10;
+  --gvh-z-bottomnav: 20;
+  --gvh-z-sidebar: 30;
+  --gvh-z-player: 40;
+  --gvh-z-toast: 50;
+  --gvh-z-sheet: 60;
+  --gvh-z-dialog: 70;
+  --gvh-z-player-controls: 80;
+
+  color-scheme: dark;
+}
+
+/* ════════════════════════════════════════════════════════════════
+   基础层
+   ════════════════════════════════════════════════════════════════ */
+
+@layer base {
+  html {
+    font-size: 16px;
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100dvh;
+    background-color: var(--gvh-bg);
+    color: var(--gvh-text);
+    font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans SC', sans-serif;
+    font-size: var(--gvh-fs-base);
+    line-height: 24px;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    /* 消除 300ms 点击延迟与双击缩放干扰（架构 §5.9） */
+    touch-action: manipulation;
+    overscroll-behavior-y: none;
+  }
+
+  /* 所有可交互元素统一消除 300ms 延迟 */
+  button,
+  a,
+  input,
+  select,
+  textarea,
+  [role='button'],
+  [role='slider'],
+  [role='tab'] {
+    touch-action: manipulation;
+  }
+
+  /* 禁用长按选中与系统菜单（视频卡片场景） */
+  [data-video-card] {
+    -webkit-touch-callout: none;
+    -webkit-user-select: none;
+    user-select: none;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  /* 焦点环统一（仅键盘可见） */
+  :focus-visible {
+    outline: none;
+    box-shadow: var(--gvh-focus-ring);
+  }
+
+  /* 滚动条（桌面） */
+  ::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: var(--gvh-border-strong);
+    border-radius: var(--gvh-radius-full);
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: var(--gvh-border-control);
+  }
+
+  /* 数字等宽：时间、计数、时长角标 */
+  .tabular-nums,
+  time,
+  [data-numeric] {
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+/* ════════════════════════════════════════════════════════════════
+   自定义工具类（gvh- 前缀，架构 §13.1）
+   ════════════════════════════════════════════════════════════════ */
+
+@layer components {
+  .gvh-safe-top {
+    padding-top: var(--safe-top);
+  }
+  .gvh-safe-bottom {
+    padding-bottom: var(--safe-bottom);
+  }
+  .gvh-safe-x {
+    padding-left: max(1rem, var(--safe-left));
+    padding-right: max(1rem, var(--safe-right));
+  }
+
+  /* 占位封面：data-initial 首字符（UI 设计 §14.2） */
+  [data-initial]::after {
+    content: attr(data-initial);
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    font-size: 24px;
+    font-weight: 700;
+    color: var(--gvh-text-muted);
+    background: linear-gradient(
+      135deg,
+      var(--gvh-thumb-placeholder-from),
+      var(--gvh-thumb-placeholder-to)
+    );
+  }
+
+  /* 骨架屏 shimmer */
+  .gvh-shimmer {
+    position: relative;
+    overflow: hidden;
+    background-color: var(--gvh-surface-2);
+  }
+  .gvh-shimmer::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      90deg,
+      transparent 0%,
+      rgba(255, 255, 255, 0.06) 50%,
+      transparent 100%
+    );
+    animation: gvh-shimmer 1400ms linear infinite;
+  }
+
+  /* 搜索高亮 */
+  mark.gvh-hit {
+    background-color: var(--gvh-brand-soft);
+    color: var(--gvh-brand);
+    border-radius: 2px;
+    padding: 0 1px;
+  }
+}
+
+@keyframes gvh-shimmer {
+  0% {
+    transform: translateX(-100%);
+  }
+  100% {
+    transform: translateX(100%);
+  }
+}
+
+/* ════════════════════════════════════════════════════════════════
+   减少动态效果（AC-95 / UI 设计 §2.6）
+   ════════════════════════════════════════════════════════════════ */
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --gvh-dur-instant: 0.01ms;
+    --gvh-dur-fast: 0.01ms;
+    --gvh-dur-base: 0.01ms;
+    --gvh-dur-slow: 0.01ms;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  .gvh-shimmer::before {
+    animation: none !important;
+    content: none;
+  }
+}

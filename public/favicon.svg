@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="32" height="32" role="img" aria-label="GitHub Video Hub">
+  <rect width="32" height="32" rx="7" fill="#0b0f19" />
+  <rect x="1" y="1" width="30" height="30" rx="6" fill="none" stroke="#232d42" stroke-width="1" />
+  <path d="M12.5 9.6v12.8a1 1 0 0 0 1.5.86l10.6-6.4a1 1 0 0 0 0-1.72L14 8.74a1 1 0 0 0-1.5.86z" fill="#5b9dff" />
+</svg>
